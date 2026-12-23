@@ -2,7 +2,7 @@
 
 Code and data for *Improving Cross-N Accuracy in One-Shot Relation Classification via Candidate Geometry Residual Calibration*.
 
-CGRC uses the geometry of the candidate relation prototypes in each episode to adjust a classifier's logits. This repository contains the PyTorch calibration module, a BERT-based prototype classifier, and the FewRel 1.0 and NYT splits used for evaluation and testing.
+CGRC uses the geometry of the candidate relation prototypes in each episode to adjust a classifier's logits. This repository contains the PyTorch calibration module and a BERT-based prototype classifier. The FewRel 1.0 and NYT splits used in the experiments are available from the link in the [Data](#data) section.
 
 ## Use CGRC in a prototype classifier
 
@@ -21,6 +21,8 @@ logits = self.cgrc(prototypes, query_embeddings, base_logits)
 For a batch of `B` episodes with `N` candidate relations, `T` total queries per episode, and embedding dimension `D`, the three input shapes are `[B, N, D]`, `[B, T, D]`, and `[B, T, N]`. The output has shape `[B, T, N]`. The residual weight starts at zero and is learned with the classifier. See [the BERT integration](models/cgrc.py) for a complete forward pass.
 
 ## Data
+
+Download the complete `data/` folder from [Baidu Netdisk](https://pan.baidu.com/s/1hEwnSQ4G3YiezQaYgey3-Q?pwd=etma) (extraction code `etma`). Place the folder in the repository root, alongside `train_demo.py`. For example, the training file should be at `data/train_fewrel.json`.
 
 | File | Split | Candidate labels | Instances |
 | --- | --- | ---: | ---: |
