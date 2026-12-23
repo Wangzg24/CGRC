@@ -240,7 +240,7 @@ def projection_ratio(diff, basis, eps=1e-8):
     """
     proj = torch.einsum("bqd,brd->bqr", diff, basis)
     proj_norm2 = (proj ** 2).sum(dim=-1)
-    diff_norm2 = (diff ** 2).sum(dim=-1).clamp_min(eps)
+    diff_norm2 = (diff ** 2).sum(dim=-1) + eps
     return proj_norm2 / diff_norm2
 
 
